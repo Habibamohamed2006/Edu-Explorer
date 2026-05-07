@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edu-Explorer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Login -->
+    <div id="loginPage" class="page active">
+        <div class="login-box">
+            <h1><i class="fas fa-book"></i> Edu-Explorer</h1>
+            <input type="text" id="email" placeholder="Enter email (any)">
+            <input type="password" id="password" placeholder="Enter password (any)">
+            <button onclick="login()"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <p>First time? <a onclick="showRegister()">Create Account</a></p>
+        </div>
+    </div>
+
+    <!-- Register -->
+    <div id="registerPage" class="page">
+        <div class="login-box">
+            <h1><i class="fas fa-user-plus"></i> Create Account</h1>
+            <input type="text" id="regName" placeholder="Your Name">
+            <input type="text" id="regEmail" placeholder="Email">
+            <input type="password" id="regPassword" placeholder="Password">
+            <button onclick="register()"><i class="fas fa-user-check"></i> Register</button>
+            <p>Already have account? <a onclick="showLogin()">Login</a></p>
+        </div>
+    </div>
+
+    <!-- App -->
+    <div id="appPage" class="page">
+        <div class="header">
+            <h2><i class="fas fa-book"></i> Edu-Explorer</h2>
+            <div class="user-info">
+                <span><i class="fas fa-user"></i> Welcome, <span id="userName">User</span></span>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+
+        <div class="nav">
+            <button class="nav-btn active" onclick="showSection('home')"><i class="fas fa-home"></i> Home</button>
+            <button class="nav-btn" onclick="showSection('courses')"><i class="fas fa-graduation-cap"></i> Courses</button>
+            <button class="nav-btn" onclick="showSection('saved')"><i class="fas fa-bookmark"></i> Saved</button>
+            <button class="nav-btn" onclick="showSection('profile')"><i class="fas fa-user"></i> Profile</button>
+        </div>
+
+        <div class="content">
+            <!-- Home -->
+            <div id="homeSection" class="section active">
+                <h3><i class="fas fa-tachometer-alt"></i> Dashboard</h3>
+                <div class="stats">
+                    <div class="stat-card"><h4><i class="fas fa-book-open"></i> Enrolled Courses</h4><p id="enrolledCount">0</p></div>
+                    <div class="stat-card"><h4><i class="fas fa-check-circle"></i> Completed</h4><p id="completedCount">0</p></div>
+                </div>
+                <h4><i class="fas fa-list"></i> My Courses</h4>
+                <div id="myCourses">
+                    <div class="empty-state">
+                        <i class="fas fa-book-open"></i>
+                        <p>No courses yet. Browse courses to get started!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses -->
+            <div id="coursesSection" class="section">
+                <h3><i class="fas fa-graduation-cap"></i> Available Courses</h3>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search courses..." oninput="searchCourses()">
+                </div>
+                <div id="coursesList" class="courses-grid"></div>
+            </div>
+
+            <!-- Saved Courses -->
+            <div id="savedSection" class="section">
+                <h3><i class="fas fa-bookmark"></i> Saved Courses</h3>
+                <div id="savedCoursesList" class="courses-grid">
+                    <div class="empty-state">
+                        <i class="fas fa-bookmark"></i>
+                        <p>No saved courses yet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile -->
+            <div id="profileSection" class="section">
+                <h3><i class="fas fa-user"></i> My Profile</h3>
+                <div class="profile-card">
+                    <p><i class="fas fa-user-circle"></i> <strong>Name:</strong> <span id="profileName">User</span></p>
+                    <p><i class="fas fa-envelope"></i> <strong>Email:</strong> <span id="profileEmail">user@example.com</span></p>
+                    <p><i class="fas fa-calendar-alt"></i> <strong>Member Since:</strong> <span id="joinDate">Today</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
